@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komila Qoziboyeva | Portfolio</title>
+  <meta name="description" content="Al Xorazmiy vorislari - Dasturchi Portfolio">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['Space Mono', 'monospace'],
+            display: ['VT323', 'monospace'],
+          },
+          colors: {
+            neon: '#00ff88',
+            dark: '#0a0a0a',
+            darker: '#111111',
+            accent: '#ff00ff',
+            cyan: '#00ffff',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #00ff88 #111111;
+    }
+    
+    *::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    *::-webkit-scrollbar-track {
+      background: #111111;
+    }
+    
+    *::-webkit-scrollbar-thumb {
+      background: #00ff88;
+      border-radius: 4px;
+    }
+
+    .scanlines::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .glow {
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88;
+    }
+
+    .glow-box {
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(0, 255, 136, 0.05);
+    }
+
+    .glow-box:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), inset 0 0 30px rgba(0, 255, 136, 0.1);
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .cursor-blink::after {
+      content: '_';
+      animation: blink 1s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .typing-text {
+      overflow: hidden;
+      white-space: nowrap;
+      animation: typing 3s steps(40) forwards;
+    }
+
+    .retro-btn {
+      transition: all 0.2s ease;
+      border: 1px solid #00ff88;
+    }
+
+    .retro-btn:hover {
+      box-shadow: 0 0 20px #00ff88, 0 0 40px rgba(0, 255, 136, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .pixel-border {
+      border: 2px solid #00ff88;
+      box-shadow: 
+        4px 4px 0 #00ff88,
+        -1px -1px 0 #00ff88,
+        1px -1px 0 #00ff88,
+        -1px 1px 0 #00ff88;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #00ff88, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .grid-bg {
+      background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .skill-bar {
+      transition: width 1s ease-out;
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00ff88;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(2px, -2px); }
+      60% { transform: translate(-2px, -2px); }
+      80% { transform: translate(2px, 2px); }
+    }
+
+    .glitch:hover {
+      animation: glitch 0.3s ease infinite;
+    }
+
+    /* Animated Stars Background */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #00ff88;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #00ff88, 0 0 10px #00ff88;
+      animation: twinkle var(--duration) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: linear-gradient(135deg, #00ff88, #00ffff);
+      border-radius: 50%;
+      animation: floatUp var(--duration) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1);
+      }
+    }
+
+    /* Matrix Rain Effect */
+    .matrix-rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .matrix-column {
+      position: absolute;
+      top: -100%;
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      color: #00ff88;
+      text-shadow: 0 0 10px #00ff88;
+      animation: matrix-fall var(--duration) linear infinite;
+      opacity: 0.15;
+      writing-mode: vertical-rl;
+    }
+
+    @keyframes matrix-fall {
+      0% {
+        top: -100%;
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.15;
+      }
+      90% {
+        opacity: 0.15;
+      }
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    /* Glowing Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.3;
+      animation: orbFloat 10s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(50px, -30px) scale(1.1); }
+      50% { transform: translate(-20px, 20px) scale(0.9); }
+      75% { transform: translate(30px, 40px) scale(1.05); }
+    }
+
+    /* Grid Lines Animation */
+    .grid-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, transparent 49.5%, rgba(0, 255, 136, 0.03) 49.5%, rgba(0, 255, 136, 0.03) 50.5%, transparent 50.5%),
+        linear-gradient(0deg, transparent 49.5%, rgba(0, 255, 136, 0.03) 49.5%, rgba(0, 255, 136, 0.03) 50.5%, transparent 50.5%);
+      background-size: 100px 100px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 100px; }
+    }
+
+    /* Cyber Circuit Lines */
+    .circuit-line {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, #00ff88, transparent);
+      height: 1px;
+      animation: circuit var(--duration) linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes circuit {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateX(100vw); opacity: 0; }
+    }
+
+    .circuit-line-v {
+      position: absolute;
+      background: linear-gradient(0deg, transparent, #00ff88, transparent);
+      width: 1px;
+      animation: circuitV var(--duration) linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes circuitV {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-dark text-neon font-mono scanlines">
+  
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-sm border-b border-neon/20">
+    <nav class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <a href="#" class="text-2xl font-bold glow glitch">&lt;komila/&gt;</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link hover:text-white transition-colors">home()</a>
+          <a href="#about" class="nav-link hover:text-white transition-colors">about()</a>
+          <a href="#skills" class="nav-link hover:text-white transition-colors">skills()</a>
+          <a href="#projects" class="nav-link hover:text-white transition-colors">projects()</a>
+          <a href="#contact" class="nav-link hover:text-white transition-colors">contact()</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden p-2 border border-neon/30 rounded">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-neon/20 pt-4">
+        <div class="flex flex-col gap-4">
+          <a href="#home" class="hover:text-white transition-colors">home()</a>
+          <a href="#about" class="hover:text-white transition-colors">about()</a>
+          <a href="#skills" class="hover:text-white transition-colors">skills()</a>
+          <a href="#projects" class="hover:text-white transition-colors">projects()</a>
+          <a href="#contact" class="hover:text-white transition-colors">contact()</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    
+    <!-- Grid Lines -->
+    <div class="grid-lines"></div>
+    
+    <!-- Glowing Orbs -->
+    <div class="orb" style="width: 400px; height: 400px; background: radial-gradient(circle, #00ff8844, transparent); top: 10%; left: -10%; animation-delay: 0s;"></div>
+    <div class="orb" style="width: 300px; height: 300px; background: radial-gradient(circle, #ff00ff33, transparent); top: 60%; right: -5%; animation-delay: 3s;"></div>
+    <div class="orb" style="width: 250px; height: 250px; background: radial-gradient(circle, #00ffff33, transparent); bottom: 10%; left: 30%; animation-delay: 6s;"></div>
+    
+    <!-- Stars -->
+    <div class="stars" id="starsContainer"></div>
+    
+    <!-- Particles -->
+    <div class="particles" id="particlesContainer"></div>
+    
+    <!-- Matrix Rain -->
+    <div class="matrix-rain" id="matrixContainer"></div>
+    
+    <!-- Circuit Lines -->
+    <div id="circuitContainer"></div>
+    
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-dark via-transparent to-dark pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-dark/50 via-transparent to-dark/50 pointer-events-none"></div>
+    
+    <div class="max-w-6xl mx-auto px-4 py-20 relative z-10">
+      <div class="text-center">
+        <!-- Terminal Window -->
+        <div class="max-w-2xl mx-auto mb-8 pixel-border bg-darker rounded-lg overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-2 bg-neon/10 border-b border-neon/20">
+            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            <span class="ml-4 text-sm text-neon/60">terminal@komila:~</span>
+          </div>
+          <div class="p-6 text-left">
+            <p class="text-neon/60 mb-2">$ whoami</p>
+            <p class="text-xl mb-4 typing-text">Komila Qoziboyeva</p>
+            <p class="text-neon/60 mb-2">$ cat role.txt</p>
+            <p class="text-lg text-cyan">Al Xorazmiy vorislari | 11-sinf</p>
+          </div>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-display mb-6">
+          <span class="glow">Salom, men</span>
+          <br>
+          <span class="gradient-text text-5xl md:text-7xl lg:text-8xl">Komila</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-neon/80 mb-8 max-w-xl mx-auto">
+          <span class="text-accent">&lt;</span>
+          Yosh dasturchi
+          <span class="text-accent">/&gt;</span>
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#projects" class="retro-btn px-8 py-3 bg-neon text-dark font-bold rounded hover:bg-neon/90 transition-all">
+            Loyihalarim &rarr;
+          </a>
+          <a href="#contact" class="retro-btn px-8 py-3 bg-transparent text-neon rounded hover:bg-neon/10 transition-all">
+            Bog'lanish
+          </a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="mt-16 float">
+          <svg class="w-8 h-8 mx-auto text-neon/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 relative">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-display text-center mb-4 glow">
+        <span class="text-neon/60">const</span> menHaqimda <span class="text-neon/60">=</span> <span class="text-accent">{"{"}</span>
+      </h2>
+      <p class="text-center text-neon/60 mb-12">// Kim bo'lishni xohlayotganim haqida</p>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Info Card -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover">
+          <div class="font-mono text-sm space-y-3">
+            <p><span class="text-accent">ism:</span> <span class="text-cyan">"Komila Qoziboyeva"</span>,</p>
+            <p><span class="text-accent">maktab:</span> <span class="text-cyan">"Al Xorazmiy vorislari"</span>,</p>
+            <p><span class="text-accent">sinf:</span> <span class="text-yellow-400">11</span>,</p>
+            <p><span class="text-accent">yo'nalish:</span> <span class="text-cyan">"Dasturlash"</span>,</p>
+            <p><span class="text-accent">qiziqishlar:</span> [</p>
+            <p class="pl-4"><span class="text-cyan">"Web Development"</span>,</p>
+            <p class="pl-4"><span class="text-cyan">"Backend"</span>,</p>
+            <p class="pl-4"><span class="text-cyan">"Database"</span></p>
+            <p>],</p>
+            <p><span class="text-accent">maqsad:</span> <span class="text-cyan">"Professional dasturchi bo'lish"</span></p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 text-center card-hover">
+            <div class="text-4xl font-display glow mb-2">8+</div>
+            <div class="text-neon/60 text-sm">Texnologiyalar</div>
+          </div>
+          <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 text-center card-hover">
+            <div class="text-4xl font-display glow mb-2">5+</div>
+            <div class="text-neon/60 text-sm">Loyihalar</div>
+          </div>
+          <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 text-center card-hover">
+            <div class="text-4xl font-display glow mb-2">11</div>
+            <div class="text-neon/60 text-sm">Sinf</div>
+          </div>
+          <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 text-center card-hover">
+            <div class="text-4xl font-display glow mb-2">1+</div>
+            <div class="text-neon/60 text-sm">Yil tajriba</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-neon/60 mt-8"><span class="text-accent">{"}"}</span>;</p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 bg-darker/50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-display text-center mb-4 glow">
+        <span class="text-neon/60">function</span> ko'nikmalar() <span class="text-accent">{"{"}</span>
+      </h2>
+      <p class="text-center text-neon/60 mb-12">// O'rgangan texnologiyalarim</p>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12">
+        <button onclick="filterSkills('all')" class="skill-filter retro-btn px-4 py-2 rounded text-sm active" data-filter="all">
+          return all;
+        </button>
+        <button onclick="filterSkills('frontend')" class="skill-filter retro-btn px-4 py-2 rounded text-sm" data-filter="frontend">
+          frontend
+        </button>
+        <button onclick="filterSkills('backend')" class="skill-filter retro-btn px-4 py-2 rounded text-sm" data-filter="backend">
+          backend
+        </button>
+        <button onclick="filterSkills('tools')" class="skill-filter retro-btn px-4 py-2 rounded text-sm" data-filter="tools">
+          tools
+        </button>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- HTML -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">HTML5</h3>
+            <span class="text-neon/60 text-sm">[####----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-neon to-cyan rounded-full" style="width: 85%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Semantic HTML, Forms, SEO</p>
+        </div>
+
+        <!-- CSS -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">CSS3</h3>
+            <span class="text-neon/60 text-sm">[####----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-neon to-cyan rounded-full" style="width: 80%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Flexbox, Grid, Animations</p>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">JavaScript</h3>
+            <span class="text-neon/60 text-sm">[###-----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-neon to-cyan rounded-full" style="width: 70%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">ES6+, DOM, Async/Await</p>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Tailwind CSS</h3>
+            <span class="text-neon/60 text-sm">[####----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-neon to-cyan rounded-full" style="width: 85%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Utility-first, Responsive</p>
+        </div>
+
+        <!-- Bootstrap -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Bootstrap</h3>
+            <span class="text-neon/60 text-sm">[###-----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-neon to-cyan rounded-full" style="width: 75%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Components, Grid System</p>
+        </div>
+
+        <!-- Python -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="backend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Python</h3>
+            <span class="text-neon/60 text-sm">[###-----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-accent to-pink-400 rounded-full" style="width: 70%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Basics, OOP, Libraries</p>
+        </div>
+
+        <!-- SQL -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="backend">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">SQL</h3>
+            <span class="text-neon/60 text-sm">[##------]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-accent to-pink-400 rounded-full" style="width: 60%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Queries, Joins, Database Design</p>
+        </div>
+
+        <!-- Git -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="tools">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">Git</h3>
+            <span class="text-neon/60 text-sm">[###-----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-cyan to-blue-400 rounded-full" style="width: 70%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Branching, Commits, Merge</p>
+        </div>
+
+        <!-- GitHub -->
+        <div class="skill-card glow-box bg-darker border border-neon/20 rounded-lg p-6 card-hover" data-category="tools">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">GitHub</h3>
+            <span class="text-neon/60 text-sm">[###-----]</span>
+          </div>
+          <div class="h-2 bg-dark rounded-full overflow-hidden mb-2">
+            <div class="skill-bar h-full bg-gradient-to-r from-cyan to-blue-400 rounded-full" style="width: 75%"></div>
+          </div>
+          <p class="text-neon/60 text-sm">Repos, Pull Requests, Issues</p>
+        </div>
+
+      </div>
+
+      <p class="text-center text-neon/60 mt-12"><span class="text-accent">{"}"}</span>;</p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-display text-center mb-4 glow">
+        <span class="text-neon/60">class</span> Loyihalar <span class="text-accent">{"{"}</span>
+      </h2>
+      <p class="text-center text-neon/60 mb-12">// Qilgan ishlarim</p>
+
+      <!-- Projects Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg overflow-hidden card-hover group">
+          <div class="h-48 bg-gradient-to-br from-neon/20 to-accent/20 flex items-center justify-center">
+            <span class="text-6xl font-display glow">01</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold">Portfolio Website</h3>
+              <span class="px-2 py-1 text-xs bg-neon/20 text-neon rounded">Tugallangan</span>
+            </div>
+            <p class="text-neon/60 text-sm mb-4">Shaxsiy portfolio sayti - retro dizayn bilan</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">HTML</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">CSS</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">Tailwind</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">JS</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[Demo]</a>
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[GitHub]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg overflow-hidden card-hover group">
+          <div class="h-48 bg-gradient-to-br from-accent/20 to-cyan/20 flex items-center justify-center">
+            <span class="text-6xl font-display glow">02</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold">To-Do App</h3>
+              <span class="px-2 py-1 text-xs bg-neon/20 text-neon rounded">Tugallangan</span>
+            </div>
+            <p class="text-neon/60 text-sm mb-4">Vazifalarni boshqarish ilovasi</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">HTML</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">CSS</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">JavaScript</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[Demo]</a>
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[GitHub]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg overflow-hidden card-hover group">
+          <div class="h-48 bg-gradient-to-br from-cyan/20 to-neon/20 flex items-center justify-center">
+            <span class="text-6xl font-display glow">03</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold">Calculator</h3>
+              <span class="px-2 py-1 text-xs bg-neon/20 text-neon rounded">Tugallangan</span>
+            </div>
+            <p class="text-neon/60 text-sm mb-4">Ilmiy kalkulyator ilovasi</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">HTML</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">CSS</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">JavaScript</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[Demo]</a>
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[GitHub]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg overflow-hidden card-hover group">
+          <div class="h-48 bg-gradient-to-br from-yellow-500/20 to-accent/20 flex items-center justify-center">
+            <span class="text-6xl font-display glow">04</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold">Weather App</h3>
+              <span class="px-2 py-1 text-xs bg-yellow-500/20 text-yellow-400 rounded">Jarayonda</span>
+            </div>
+            <p class="text-neon/60 text-sm mb-4">Ob-havo ma'lumotlari ilovasi</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">HTML</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">Tailwind</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">JavaScript</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">API</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[Demo]</a>
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[GitHub]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg overflow-hidden card-hover group">
+          <div class="h-48 bg-gradient-to-br from-accent/20 to-pink-500/20 flex items-center justify-center">
+            <span class="text-6xl font-display glow">05</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold">Quiz Game</h3>
+              <span class="px-2 py-1 text-xs bg-yellow-500/20 text-yellow-400 rounded">Jarayonda</span>
+            </div>
+            <p class="text-neon/60 text-sm mb-4">Interaktiv viktorina o'yini</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">HTML</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">CSS</span>
+              <span class="px-2 py-1 text-xs border border-neon/30 rounded">JavaScript</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[Demo]</a>
+              <a href="#" class="text-neon hover:text-white transition-colors text-sm">[GitHub]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add More Card -->
+        <div class="glow-box bg-darker border border-dashed border-neon/30 rounded-lg overflow-hidden card-hover flex items-center justify-center min-h-[320px]">
+          <div class="text-center p-6">
+            <div class="text-4xl mb-4">+</div>
+            <p class="text-neon/60">Ko'proq loyihalar tez orada...</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center text-neon/60 mt-12"><span class="text-accent">{"}"}</span>;</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-darker/50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-display text-center mb-4 glow">
+        <span class="text-neon/60">async function</span> aloqa() <span class="text-accent">{"{"}</span>
+      </h2>
+      <p class="text-center text-neon/60 mb-12">// Men bilan bog'laning</p>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div>
+          <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6 mb-6">
+            <h3 class="text-xl font-bold mb-4 text-cyan">contact.json</h3>
+            <div class="font-mono text-sm space-y-3">
+              <p><span class="text-accent">"email":</span> <span class="text-cyan">"komila@example.com"</span>,</p>
+              <p><span class="text-accent">"telegram":</span> <span class="text-cyan">"@komila_dev"</span>,</p>
+              <p><span class="text-accent">"github":</span> <span class="text-cyan">"github.com/komila"</span>,</p>
+              <p><span class="text-accent">"location":</span> <span class="text-cyan">"O'zbekiston"</span></p>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex gap-4">
+            <a href="#" class="glow-box bg-darker border border-neon/20 p-4 rounded-lg hover:border-neon/50 transition-all card-hover">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="glow-box bg-darker border border-neon/20 p-4 rounded-lg hover:border-neon/50 transition-all card-hover">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </a>
+            <a href="#" class="glow-box bg-darker border border-neon/20 p-4 rounded-lg hover:border-neon/50 transition-all card-hover">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="glow-box bg-darker border border-neon/20 rounded-lg p-6">
+          <form id="contactForm" class="space-y-4">
+            <div>
+              <label class="block text-sm text-neon/60 mb-2">const ism =</label>
+              <input type="text" placeholder='"Ismingiz"' class="w-full bg-dark border border-neon/30 rounded px-4 py-3 text-neon focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon transition-all">
+            </div>
+            <div>
+              <label class="block text-sm text-neon/60 mb-2">const email =</label>
+              <input type="email" placeholder='"email@example.com"' class="w-full bg-dark border border-neon/30 rounded px-4 py-3 text-neon focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon transition-all">
+            </div>
+            <div>
+              <label class="block text-sm text-neon/60 mb-2">const xabar =</label>
+              <textarea rows="4" placeholder='"Xabaringizni yozing..."' class="w-full bg-dark border border-neon/30 rounded px-4 py-3 text-neon focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon transition-all resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full retro-btn bg-neon text-dark font-bold py-3 rounded hover:bg-neon/90 transition-all">
+              await yuborish() &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <p class="text-center text-neon/60 mt-12"><span class="text-accent">{"}"}</span>;</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-neon/20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center">
+        <!-- ASCII Art -->
+        <pre class="text-neon/30 text-xs mb-6 hidden md:block">
+   ___  __  __ 
+  / _ \/ / / / 
+ / , _/ /_/ /  
+/_/|_|\____/   
+        </pre>
+        
+        <p class="text-neon/60 mb-2">
+          <span class="text-accent">&lt;</span>
+          Komila Qoziboyeva
+          <span class="text-accent">/&gt;</span>
+        </p>
+        <p class="text-neon/40 text-sm">
+          Al Xorazmiy vorislari | 2024
+        </p>
+        <p class="text-neon/30 text-xs mt-4 font-mono">
+          // Made with love and code
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Skills Filter
+    function filterSkills(category) {
+      const cards = document.querySelectorAll('.skill-card');
+      const buttons = document.querySelectorAll('.skill-filter');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-neon', 'text-dark');
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-neon', 'text-dark');
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+          card.style.animation = 'fadeIn 0.5s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Initialize first filter button as active
+    document.querySelector('[data-filter="all"]').classList.add('bg-neon', 'text-dark');
+
+    // Add fadeIn animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Contact form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Xabaringiz yuborildi! Tez orada javob beraman.');
+      this.reset();
+    });
+
+    // Skill bars animation on scroll
+    const observerOptions = {
+      threshold: 0.5
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.skill-bar');
+          bars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 100);
+          });
+        }
+      });
+    }, observerOptions);
+
+    observer.observe(document.getElementById('skills'));
+
+    // Typing effect for hero
+    const typingText = document.querySelector('.typing-text');
+    if (typingText) {
+      typingText.style.borderRight = '2px solid #00ff88';
+      setTimeout(() => {
+        typingText.style.borderRight = 'none';
+      }, 3000);
+    }
+
+    // ========== ANIMATED BACKGROUND ==========
+    
+    // Create Stars
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 80;
+      
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (2 + Math.random() * 3) + 's');
+        star.style.animationDelay = Math.random() * 2 + 's';
+        
+        // Random star sizes
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        
+        // Some stars with different colors
+        if (Math.random() > 0.7) {
+          star.style.background = '#00ffff';
+          star.style.boxShadow = '0 0 6px #00ffff, 0 0 10px #00ffff';
+        } else if (Math.random() > 0.9) {
+          star.style.background = '#ff00ff';
+          star.style.boxShadow = '0 0 6px #ff00ff, 0 0 10px #ff00ff';
+        }
+        
+        container.appendChild(star);
+      }
+    }
+
+    // Create Floating Particles
+    function createParticles() {
+      const container = document.getElementById('particlesContainer');
+      const particleCount = 25;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.setProperty('--duration', (8 + Math.random() * 12) + 's');
+        particle.style.animationDelay = Math.random() * 10 + 's';
+        
+        // Random particle sizes
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        // Random colors
+        const colors = ['#00ff88', '#00ffff', '#ff00ff'];
+        particle.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Create Matrix Rain
+    function createMatrixRain() {
+      const container = document.getElementById('matrixContainer');
+      const columnCount = 15;
+      const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン<>{}[]();:';
+      
+      for (let i = 0; i < columnCount; i++) {
+        const column = document.createElement('div');
+        column.className = 'matrix-column';
+        column.style.left = (i * (100 / columnCount) + Math.random() * 5) + '%';
+        column.style.setProperty('--duration', (5 + Math.random() * 10) + 's');
+        column.style.animationDelay = Math.random() * 5 + 's';
+        column.style.fontSize = (14 + Math.random() * 10) + 'px';
+        
+        // Generate random string
+        let text = '';
+        const length = 15 + Math.floor(Math.random() * 20);
+        for (let j = 0; j < length; j++) {
+          text += chars[Math.floor(Math.random() * chars.length)];
+        }
+        column.textContent = text;
+        
+        container.appendChild(column);
+      }
+    }
+
+    // Create Circuit Lines
+    function createCircuitLines() {
+      const container = document.getElementById('circuitContainer');
+      
+      // Horizontal lines
+      for (let i = 0; i < 5; i++) {
+        const line = document.createElement('div');
+        line.className = 'circuit-line';
+        line.style.top = (20 + Math.random() * 60) + '%';
+        line.style.width = (100 + Math.random() * 200) + 'px';
+        line.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+        line.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(line);
+      }
+      
+      // Vertical lines
+      for (let i = 0; i < 5; i++) {
+        const line = document.createElement('div');
+        line.className = 'circuit-line-v';
+        line.style.left = (20 + Math.random() * 60) + '%';
+        line.style.height = (100 + Math.random() * 200) + 'px';
+        line.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+        line.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(line);
+      }
+    }
+
+    // Initialize all background animations
+    createStars();
+    createParticles();
+    createMatrixRain();
+    createCircuitLines();
+
+    // Regenerate matrix rain periodically for variety
+    setInterval(() => {
+      const container = document.getElementById('matrixContainer');
+      container.innerHTML = '';
+      createMatrixRain();
+    }, 30000);
+  </script>
+</body>
+</html>
